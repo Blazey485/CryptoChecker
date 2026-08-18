@@ -1,0 +1,59 @@
+/* Container styling */
+.cryptos {
+	max-width: 1000px;
+	margin: 20px auto;
+	font-family:
+		system-ui,
+		-apple-system,
+		sans-serif;
+	background-color: #1a1e29;
+	border-radius: 12px;
+	padding: 16px;
+	color: #ffffff;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Base list layout using Flexbox */
+.lists {
+	display: flex;
+	align-items: center;
+	list-style: none;
+	padding: 20px 10px 20px 0px;
+	margin: 0;
+	border-bottom: 1px solid #2d3345;
+}
+
+/* Individual column cell width distribution */
+.lists li {
+	flex: 1;
+	text-align: left;
+	font-size: 14px;
+}
+
+/* Specific alignments & widths */
+.lists li:nth-child(1) {
+	flex: 0.5;
+} /* Rank column - narrower */
+.lists li:nth-child(2) {
+	flex: 1.5;
+	font-weight: 600;
+} /* Coin name */
+
+/* Header row styling */
+.cryptos > .lists:first-child {
+	background-color: #252a37;
+	border-radius: 8px;
+	font-weight: bold;
+	color: #8a94a6;
+	text-transform: uppercase;
+	font-size: 12px;
+	letter-spacing: 0.5px;
+}
+
+/* Data row hover state */
+.cryptos > .lists:not(:first-child):hover {
+	background-color: #252b3b;
+	border-radius: 6px;
+	transition: background-color 0.2s ease;
+	cursor: pointer;
+}
