@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 const Body = () => {
 	const [list, setList] = useState([]);
+	const [allList, setAllList] = useState([]);
 	const [filtered, setFiltered] = useState("");
 	useEffect(() => {
 		fetchData();
@@ -18,10 +19,10 @@ const Body = () => {
 		console.log(json);
 
 		setList(json);
-		setFiltered(json);
+		setAllList(json);
 	};
 
-	return list.length === 0 ? (
+	return allList.length === 0 ? (
 		<h1>Loading.... Please wait....</h1>
 	) : (
 		<div>
@@ -39,13 +40,17 @@ const Body = () => {
 
 			<button
 				onClick={() => {
-					const searchBar = list.filter((filtered) =>
-						filtered?.name
+					const searchBar = allList.filter((coin) =>
+						coin?.name
 							?.toLowerCase()
-							.includes(searchBar.toLowerCase())
+							.includes(filtered.toLowerCase())
 					);
 
-					setFiltered(searchBar);
+					setList(filtered);
+
+					if (setList.length === 0) {
+						return <h1>Loading</h1>;
+					}
 				}}
 			>
 				Search
